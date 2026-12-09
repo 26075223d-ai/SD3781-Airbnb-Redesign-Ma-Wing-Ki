@@ -14,6 +14,29 @@
   flex-direction: column;
   gap: calc(var(--spacing) * 6);
 }
+.page-Home__hero-cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(var(--spacing) * 4);
+  row-gap: calc(var(--spacing) * 3);
+  justify-items: center;
+}
+.page-Home__hero-cat-homes {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
+.page-Home__hero-cat-hotels {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
+.page-Home__hero-cat-experience {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
+.page-Home__hero-cat-services {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
 .page-Home__searchbar {
   display: flex;
   align-items: center;

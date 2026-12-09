@@ -1,4 +1,4 @@
-// ds-page-plan: docs/plans/pages/AirbnbRedesign.md 9b4a591656373e00008def244354317b60df3254b41ae175680c71a238892a48
+// ds-page-plan: docs/plans/pages/AirbnbRedesign.md 6adb00a988fea3d656df5ad9d119f963d1edd1702f130bde6ade087bada626e4
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
