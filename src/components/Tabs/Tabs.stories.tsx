@@ -29,7 +29,7 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  args: { items: [{"id":"overview","label":"Overview","content":"One panel per tab. Use the arrow keys to move between tabs."},{"id":"tokens","label":"Tokens","content":"References semantic tokens only."},{"id":"policy","label":"Policy","content":"Guards G1–G16 check this."}], variant: "line", size: "md", orientation: "horizontal" },
+  args: { items: [{"id":"overview","label":"Overview","content":"One panel per tab. Use the arrow keys to move between tabs.","icon":"rare-find"},{"id":"tokens","label":"Tokens","content":"References semantic tokens only."},{"id":"policy","label":"Policy","content":"Guards G1–G16 check this."}], variant: "line", size: "md", orientation: "horizontal" },
   argTypes: {
     variant: { control: "inline-radio", options: ["line", "contained", "tile"] },
     size: { control: "inline-radio", options: ["sm", "md"] },
