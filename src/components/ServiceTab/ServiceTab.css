@@ -1,0 +1,51 @@
+/* ServiceTab — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma 2324:473: root gap 12, 타일 62×62 / padding 6 / radius 12, 아이콘 슬롯 48×48.
+   아이콘 타일의 border와 내부 fill은 대응 토큰이 없어 그리지 않는다(계획 Q-04). */
+.ds-service-tab {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ds-service-tab__tile {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 15.5);
+  height: calc(var(--spacing) * 15.5);
+  padding: calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-corner-medium);
+  background: var(--color-surface);
+}
+
+.ds-service-tab__icon {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  color: var(--color-primary);
+}
+
+.ds-service-tab__label {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  color: var(--color-on-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Figma에 focus 시각이 없어 kit 관례(Button.css)를 그대로 쓴다. 링은 버튼 전체를 감싼다. */
+.ds-service-tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

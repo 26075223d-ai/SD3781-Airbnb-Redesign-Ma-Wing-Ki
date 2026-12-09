@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "Tabs": {
+      "reviewVersion": 2,
+      "reviewer": "wingki",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2324-474"
+      },
+      "scope": [
+        {
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "contained",
+            "size": "md",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "line",
+            "size": "sm",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "contained",
+            "size": "sm",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "tile",
+            "size": "md",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Line, Contained, Matrix, Matrix, Matrix, Matrix, Tile, TileSet, TileDisabled, TileFocus; appearance:true, pointer:true, keyboard:true; ",
+      "reviewedAt": "2026-12-09T07:35:52.840Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Line",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Contained",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "contained",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "sm",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "contained",
+            "size": "sm",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "contained",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Tile",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "tile",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "TileSet",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "tile",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "TileDisabled",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "tile",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "TileFocus",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "tile",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "8909b843b3bb8f1ed5d710e8fd3a6a7512790a69c29e9a031fadb62d9eb27a97",
+        "cssHash": "a979dda6392d83e27f6d7930b8c88ec6b52227dd4514ad964adcc1e7bd695d7c",
+        "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "e6f48b3e340af00f1e60913bff8ec4a441b7ce80924a32922fe1ea5054d4cb2a"
+      }
+    },
+    "PriceCard": {
+      "reviewVersion": 2,
+      "reviewer": "Wingki",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2325-1696&m=dev"
+      },
+      "scope": [
+        {
+          "props": {
+            "reserveDisabled": false
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "reserveDisabled": true
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Default, Disabled, Focus, WithHref; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-09T18:28:41.377Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Default",
+          "file": "src/components/PriceCard/PriceCard.stories.tsx",
+          "props": {
+            "reserveDisabled": false
+          }
+        },
+        {
+          "story": "Disabled",
+          "file": "src/components/PriceCard/PriceCard.stories.tsx",
+          "props": {
+            "reserveDisabled": true
+          }
+        },
+        {
+          "story": "Focus",
+          "file": "src/components/PriceCard/PriceCard.stories.tsx",
+          "props": {
+            "reserveDisabled": false
+          }
+        },
+        {
+          "story": "WithHref",
+          "file": "src/components/PriceCard/PriceCard.stories.tsx",
+          "props": {
+            "reserveDisabled": false
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "7b288c241dccce22f077974f30bfc83ca28cac8f477a6905c3e76a4df6d6283b",
+        "cssHash": "6e39d69f83ebac6bbe951263c461ef2a85a6ee2959fcd8677fc4607f49ce011e",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "86f04e7d4ff8b2551802b9e94731aa24b88dafc525dfeaf1b51aeb8a1b552cd9"
+      }
+    },
+    "Button": {
+      "reviewVersion": 2,
+      "reviewer": "Wingki",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2325-2031&m=dev"
+      },
+      "scope": [
+        {
+          "props": {
+            "variant": "primary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "secondary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "outline",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "tertiary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "dark",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "primary",
+            "size": "m",
+            "hasIcon": true,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "primary",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "primary",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "secondary",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "secondary",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "outline",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "outline",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "tertiary",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "tertiary",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Primary, Secondary, Outline, Tertiary, Dark, HasIcon, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix, Matrix; appearance:true, pointer:true, keyboard:true; ",
+      "reviewedAt": "2026-12-09T13:57:25.878Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Primary",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Secondary",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Outline",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "outline",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Tertiary",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Dark",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "dark",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "HasIcon",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "m",
+            "hasIcon": true,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "primary",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "secondary",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "outline",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "outline",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "outline",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "l",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "m",
+            "hasIcon": false,
+            "type": "button"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Button/Button.stories.tsx",
+          "props": {
+            "variant": "tertiary",
+            "size": "s",
+            "hasIcon": false,
+            "type": "button"
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "d57daf6d7997c314cced0b1b4273e22c0ac12fa60be850e5f1932f887b2f81e0",
+        "cssHash": "3c887ef84e7416f9a778c580484c93b015c56e2041b9ebf10f37bf9391a33def",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "86f04e7d4ff8b2551802b9e94731aa24b88dafc525dfeaf1b51aeb8a1b552cd9"
+      }
+    }
+  },
+  "history": [
+    {
+      "component": "PriceCard",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "Wingki",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2325-1696&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "reserveDisabled": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "reserveDisabled": true
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, Disabled, Focus; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-09T09:47:38.954Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": false
+            }
+          },
+          {
+            "story": "Disabled",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": true
+            }
+          },
+          {
+            "story": "Focus",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": false
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "80d874a2e011211edb57e0afb9d38ac69e9752a725ccc2b766df20101dc71d41",
+          "cssHash": "6497b256f44cdece1bf5d0aee946777227608884d65820b9cc36289caa775125",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "532ba003a5707ec3302362d84d061666b3ffbd4f670eca8ba61e62137d040f0a"
+        }
+      }
+    },
+    {
+      "component": "PriceCard",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "Wingki",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2325-1696&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "reserveDisabled": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "reserveDisabled": true
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, Disabled, Focus, WithHref; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-09T10:40:44.961Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": false
+            }
+          },
+          {
+            "story": "Disabled",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": true
+            }
+          },
+          {
+            "story": "Focus",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": false
+            }
+          },
+          {
+            "story": "WithHref",
+            "file": "src/components/PriceCard/PriceCard.stories.tsx",
+            "props": {
+              "reserveDisabled": false
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "7b288c241dccce22f077974f30bfc83ca28cac8f477a6905c3e76a4df6d6283b",
+          "cssHash": "6e39d69f83ebac6bbe951263c461ef2a85a6ee2959fcd8677fc4607f49ce011e",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "532ba003a5707ec3302362d84d061666b3ffbd4f670eca8ba61e62137d040f0a"
+        }
+      }
+    }
+  ]
+}

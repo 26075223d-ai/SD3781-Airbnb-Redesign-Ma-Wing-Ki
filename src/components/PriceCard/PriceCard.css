@@ -1,0 +1,285 @@
+/* PriceCard — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma 2325:1696(373×532)의 absolute 좌표를 보존한다. 모든 px는 ÷4 하여 calc(var(--spacing) * N).
+   수수료 행 금액은 데이터 기반이라 Figma의 문자열별 left 앵커 대신 행 오른쪽 정렬로 일반화한다. */
+.ds-price-card {
+  position: relative;
+  width: calc(var(--spacing) * 93.25);
+  height: calc(var(--spacing) * 133);
+  font-family: var(--font-sans);
+}
+
+.ds-price-card__panel {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-corner-medium);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-elevation-03);
+}
+
+.ds-price-card__rate-original {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 6);
+  width: calc(var(--spacing) * 14.25);
+  height: calc(var(--spacing) * 6.5);
+}
+
+.ds-price-card__rate-original-text {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.ds-price-card__strike {
+  position: absolute;
+  left: 0;
+  top: calc(var(--spacing) * 3.25);
+  color: var(--color-text-secondary);
+}
+
+.ds-price-card__rate {
+  position: absolute;
+  left: calc(var(--spacing) * 21.25);
+  top: calc(var(--spacing) * 6);
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-price-card__rate-value {
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-price-card__rate-unit,
+.ds-price-card__rating-value,
+.ds-price-card__line-label,
+.ds-price-card__line-amount,
+.ds-price-card__total-amount,
+.ds-price-card__reserve-label {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-price-card__rating {
+  position: absolute;
+  left: calc(var(--spacing) * 52.25);
+  top: calc(var(--spacing) * 7.5);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-price-card__star,
+.ds-price-card__dot {
+  color: var(--color-text);
+}
+
+.ds-price-card__rating-value {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+.ds-price-card__rating-count,
+.ds-price-card__box-value,
+.ds-price-card__note {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.ds-price-card__box {
+  position: absolute;
+  top: calc(var(--spacing) * 18.5);
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 14);
+}
+
+.ds-price-card__box--in {
+  left: calc(var(--spacing) * 6);
+  width: calc(var(--spacing) * 40.625);
+  border: var(--border-width-thin) solid var(--color-text-secondary);
+  border-radius: var(--radius-corner-medium) 0 0 0;
+}
+
+.ds-price-card__box--out {
+  left: calc(var(--spacing) * 46.5);
+  width: calc(var(--spacing) * 40.75);
+  border-top: var(--border-width-thin) solid var(--color-text-secondary);
+  border-right: var(--border-width-thin) solid var(--color-text-secondary);
+  border-bottom: var(--border-width-thin) solid var(--color-text-secondary);
+  border-radius: 0 0 var(--radius-corner-medium) 0;
+}
+
+.ds-price-card__box-label {
+  position: absolute;
+  font-family: var(--font-type-mirco-text-10pt-semibold);
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: var(--font-weight-type-mirco-text-10pt-semibold);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-type-mirco-text-10pt-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-price-card__label-in,
+.ds-price-card__label-guests {
+  left: calc(var(--spacing) * 9);
+}
+
+.ds-price-card__label-out {
+  left: calc(var(--spacing) * 49.5);
+}
+
+.ds-price-card__label-in,
+.ds-price-card__label-out {
+  top: calc(var(--spacing) * 21.5);
+}
+
+.ds-price-card__label-guests {
+  top: calc(var(--spacing) * 35.5);
+}
+
+.ds-price-card__value-in,
+.ds-price-card__value-out {
+  position: absolute;
+  top: calc(var(--spacing) * 25);
+}
+
+.ds-price-card__value-in {
+  left: calc(var(--spacing) * 9);
+}
+
+.ds-price-card__value-out {
+  left: calc(var(--spacing) * 49.5);
+}
+
+.ds-price-card__box-guests {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 32.25);
+  width: calc(var(--spacing) * 81.25);
+  height: calc(var(--spacing) * 14);
+  color: var(--color-text-secondary);
+}
+
+.ds-price-card__box-guests-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-price-card__value-guests {
+  position: absolute;
+  left: calc(var(--spacing) * 9);
+  top: calc(var(--spacing) * 39);
+}
+
+.ds-price-card__reserve {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 51);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 81.25);
+  height: calc(var(--spacing) * 14);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  border: none;
+  border-radius: var(--radius-var-sds-size-radius-200);
+  background-image: var(--gradient-card-1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ds-price-card__reserve-label {
+  color: var(--color-on-primary);
+}
+
+.ds-price-card__reserve:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-price-card__note {
+  position: absolute;
+  left: calc(var(--spacing) * 25.5);
+  top: calc(var(--spacing) * 69);
+}
+
+.ds-price-card__lines {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 79.25);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2.75);
+  width: calc(var(--spacing) * 81.25);
+}
+
+.ds-price-card__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ds-price-card__line-label {
+  text-decoration-line: underline;
+}
+
+.ds-price-card__line-amount--discount {
+  color: var(--color-success);
+}
+
+.ds-price-card__divider {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 116.25);
+  color: var(--color-border);
+}
+
+.ds-price-card__total {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 122.25);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: calc(var(--spacing) * 81.25);
+}
+
+.ds-price-card__total-label {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
