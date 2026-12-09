@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Tabs
-revision: 1
+revision: 2
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2324-474
@@ -128,6 +128,7 @@ tile 변형이 기존 규칙을 덮어쓰는 목록(발명 아님 — 상속된 
 | Q-04 (2026-12-09) | hero 5개 탭의 아이콘 — asset 1개만 존재 | 학생이 4개 수출 후 빌드 / 전부 rare-find / 슬롯만 빌드하고 hero는 대기 | 학생이 4개 수출 | closed |
 | Q-05 (2026-12-09) | tile 룩 opt-in 방식 | 새 variant 값 `"tile"` / boolean `iconTile` | 새 variant 값 `"tile"` | closed |
 | Q-06 (2026-12-09) | tile 행 간격 — 증거 없음(2324:468 미읽기) | 기존 4px 유지 / 학생이 Figma inspect 값 입력 | 기존 4px 유지 | closed |
+| Q-07 (2026-12-10) | Tile Focus 플레이 단언이 정적(배포) 빌드에서만 실패 — Tabs CSS가 지연 청크로 도착해 단언 시점 outline이 none, dev에서는 통과 | 단언을 waitFor 재시도로 감쌈(시각·디자인 변경 없음) / CSS를 preview 전역으로 이동(레이어 위반) / 단언 삭제(검증 약화) | waitFor 재시도 (chosen in chat 2026-12-10, revision 2 승인 선택) | closed |
 
 모든 답은 채팅에서 학생이 선택 (`chosen in chat`). Q-03·Q-05의 구조 매핑은 AI 제안 후 학생 선택. `open_questions: 0`.
 
@@ -151,3 +152,4 @@ tile 변형이 기존 규칙을 덮어쓰는 목록(발명 아님 — 상속된 
 - 승인한 revision: 미승인 — `status: review-required`.
 - 구현 전에 남은 조건: 학생이 "Approve revision 1"을 고르면 AI가 `status:` 한 줄만 `approved`로 변경. 이후 구현 → 검사 → 학생 `pnpm ds:review Tabs` → (학생 아이콘 4개 수출 도착 후) 페이지 계획 revision 10에서 hero-tabs를 `variant="tile"` + icon 이름으로 갱신.
 - 범위 밖: ServiceTab 코드·시각 변경 없음(기록 정정은 별도 revision 2), `inspiration-tabs` 변경 없음, 토큰 재생성 없음.
+- Revision 2 (2026-12-10): 변경은 이야기 파일의 플레이 단언 한 곳뿐 — `Tile Focus`의 outline 두 단언을 `waitFor` 재시도로 감싼다(Q-07). CSS·시각·prop·범위·토큰 변경 없음. 이유: 정적 빌드에서 Tabs CSS 청크가 지연 적용되어 단언이 outline none을 읽음; dev와 kit 러너에서는 통과. 승인 후 `pnpm ai:verify Tabs` 재실행과 학생의 `pnpm ds:review Tabs` 재검수가 필요함.

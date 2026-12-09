@@ -2,7 +2,7 @@
    기준선: Tabs (core)
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Decorator, Meta, StoryObj } from "@storybook/react";
-import { expect, fn, userEvent, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
 import { Tabs } from "./Tabs";
 
 /* tile 라벨은 흰색이라 어두운 캔버스가 필요하다. Figma가 행의 부모 배경을 보내지 않아
@@ -146,9 +146,15 @@ export const TileFocus: Story = {
     const first = canvas.getAllByRole("tab")[0]!;
     await userEvent.tab();
     await expect(first).toHaveFocus();
-    const style = getComputedStyle(first);
-    await expect(style.outlineStyle).toBe("solid");
-    await expect(style.outlineColor).toBe("rgb(255, 56, 92)");
+    // 정적 빌드에서는 Tabs CSS 청크가 늦게 적용될 수 있어 outline 단언은 재시도한다(계획 Q-07).
+    await waitFor(
+      () => {
+        const style = getComputedStyle(first);
+        expect(style.outlineStyle).toBe("solid");
+        expect(style.outlineColor).toBe("rgb(255, 56, 92)");
+      },
+      { timeout: 5000 },
+    );
   },
 };
 
