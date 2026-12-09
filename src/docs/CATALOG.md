@@ -1,9 +1,9 @@
-<!-- @ds-generated bab625dddbf9dc22 — `pnpm ds:gen` 이 만든 파일입니다.
+<!-- @ds-generated 4ff0e828f35fc785 — `pnpm ds:gen` 이 만든 파일입니다.
    Made from the real public exports, starter baseline and student review versions
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. -->
 # Parts catalog
 
-Schema: 1; Inventory: 66d493b42bf0023f5e9df825bc48052e94913422417a27eb6a408cfe20ae332c; Tokens: 86f04e7d4ff8b2551802b9e94731aa24b88dafc525dfeaf1b51aeb8a1b552cd9
+Schema: 1; Inventory: ebfd4daab7d321dfc9b20684e64b292904a104062620519ed0895c6decf2531b; Tokens: 86f04e7d4ff8b2551802b9e94731aa24b88dafc525dfeaf1b51aeb8a1b552cd9
 
 Look up parts: pnpm ds:catalog [part names...]. The command only reads the current code, starter baseline and student review records and works out the latest state.
 An unchanged starter part can use its full public API and shipped states. A changed part is blocked until the student checks it with pnpm ds:review <Name>; that approval is valid only for the recorded props/states. If only token values change after a student review, behavior approval still counts and visuals become needs_review. Do not use failed, unreadable or stale parts.
@@ -955,7 +955,7 @@ Notes written in the code (not proof of review):
 > pixels. The five decorative vectors are copied from the Figma SVG sources with geometry intact.
 
 Review scope: `[{"props":{"reserveDisabled":false},"states":["default","focus"]},{"props":{"reserveDisabled":true},"states":["default","focus"]}]`
-Review evidence: `{"reviewer":"Wingki","evidenceId":"Storybook: Default, Disabled, Focus, WithHref; appearance:true, keyboard:true; ","reviewedAt":"2026-12-09T18:28:41.377Z","source":{"kind":"figma","ref":"https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2325-1696&m=dev"}}`
+Review evidence: `{"reviewer":"Wingki","evidenceId":"Storybook: Default, Disabled, Focus, WithHref; appearance:true, keyboard:true; ","reviewedAt":"2026-12-09T21:19:35.097Z","source":{"kind":"figma","ref":"https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2325-1696&m=dev"}}`
 Versions: `{"codeHash":"7b288c241dccce22f077974f30bfc83ca28cac8f477a6905c3e76a4df6d6283b","cssHash":"6e39d69f83ebac6bbe951263c461ef2a85a6ee2959fcd8677fc4607f49ce011e","dependencyHash":"46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de","tokensHash":"86f04e7d4ff8b2551802b9e94731aa24b88dafc525dfeaf1b51aeb8a1b552cd9"}`
 Depends on: `pnpm-lock.yaml`
 
@@ -1263,8 +1263,8 @@ Role: A row of tabs that switches between panels of content.
 Import: `import { Tabs } from "@/components/Tabs"`
 Source: `src/components/Tabs/index.ts`
 Status: approved_scope; API: supported; Page use: reviewed scope only; Auto checks: not_run
-Reason: Can be used only within the reviewed scope; Token values changed: check the visuals again
-Behavior/structure/API: approved_scope; Visual: needs_review (check again)
+Reason: Can be used only within the reviewed scope
+Behavior/structure/API: approved_scope; Visual: approved_scope
 
 ### Public props (! = required, ? = optional)
 - `variant?: TabsVariant`; default: `"line"`; Figma: Variant
@@ -1295,7 +1295,7 @@ Notes written in the code (not proof of review):
 > The arrow direction follows orientation (←→ when horizontal, ↑↓ when vertical).
 
 Review scope: `[{"props":{"variant":"line","size":"md","orientation":"horizontal"},"states":["default","hover","focus"]},{"props":{"variant":"contained","size":"md","orientation":"horizontal"},"states":["default","hover","focus"]},{"props":{"variant":"line","size":"sm","orientation":"horizontal"},"states":["default","hover","focus"]},{"props":{"variant":"contained","size":"sm","orientation":"horizontal"},"states":["default","hover","focus"]},{"props":{"variant":"tile","size":"md","orientation":"horizontal"},"states":["default","hover","focus"]}]`
-Review evidence: `{"reviewer":"wingki","evidenceId":"Storybook: Line, Contained, Matrix, Matrix, Matrix, Matrix, Tile, TileSet, TileDisabled, TileFocus; appearance:true, pointer:true, keyboard:true; ","reviewedAt":"2026-12-09T07:35:52.840Z","source":{"kind":"figma","ref":"https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2324-474"}}`
+Review evidence: `{"reviewer":"Wingki","evidenceId":"Storybook: Line, Contained, Matrix, Matrix, Matrix, Matrix, Tile, TileSet, TileDisabled, TileFocus; appearance:true, pointer:true, keyboard:true; ","reviewedAt":"2026-12-09T21:19:00.418Z","source":{"kind":"figma","ref":"https://www.figma.com/design/G5QjL9HRPShCKtUooB69dA/SD3781-Airbnb-Redesign_MWK?node-id=2324-474"}}`
 Versions: `{"codeHash":"8909b843b3bb8f1ed5d710e8fd3a6a7512790a69c29e9a031fadb62d9eb27a97","cssHash":"a979dda6392d83e27f6d7930b8c88ec6b52227dd4514ad964adcc1e7bd695d7c","dependencyHash":"dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894","tokensHash":"86f04e7d4ff8b2551802b9e94731aa24b88dafc525dfeaf1b51aeb8a1b552cd9"}`
 Depends on: `pnpm-lock.yaml`, `src/lib/i18n.tsx`
 

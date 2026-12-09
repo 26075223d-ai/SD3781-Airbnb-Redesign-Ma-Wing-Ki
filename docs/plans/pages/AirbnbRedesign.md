@@ -1,7 +1,7 @@
 ---
 kind: page
 site: AirbnbRedesign
-revision: 17
+revision: 19
 status: approved
 source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (Figma 2302:2223); my-website/figma/Listing.png (Figma 2325:1252); my-website/figma/Booking.png (Figma 2325:1704); my-website/figma/Home.layers.xml; my-website/figma/Listing.layers.xml; my-website/figma/Booking.layers.xml; my-assets/images (1, 2, 3, 4, 5, airbnb-logo-belo-2, gemini-generated-image-z4hyomz4hyomz4hy8 and -1..-7); src/components/PriceCard via catalog (reviewed 2026-12-09, scope Default/Disabled/Focus/WithHref, Figma 2325:1696)
 facts_complete: true
@@ -14,9 +14,9 @@ Three pages, one React app, routes written by `pnpm ds:page`. Copy is the exact 
 
 Sourced facts: screens Home 2302:2223 / Listing 2325:1252 / Booking 2325:1704 saved as `my-website/figma/<Page>.png` + `.layers.xml`; sections, routes, titles and behavior from `my-docs/specs/plan.md` and `spec.md`; part APIs and hashes from `node scripts/catalog-cli.mjs` (all parts `Status: starter`, full public API); layout values only from `src/tokens/tokens.css` spacing/radius variables.
 
-AI interpretation: the four-segment search pill is drawn as one kit `Search` field plus three static label pairs, because the kit has no segmented pill; "Reserve" is a `Tile` with `variant: clickable` and `href: "/booking"` because page-to-page movement must use an `href` part, never a `Button`; the two payment helper sentences sit as `Text` lines directly under the radio group because `RadioButtonOption` has no helper slot; every `Tabs` item gets empty content because the screens show no tab panels and inventing panel copy is forbidden; destination pairs, footer entries and "Show more"/"Show original"/"More info"/"Full policy"/"Price breakdown" are `Text` because they lead to no page of this site (student answer Q-04) and the spec already calls the last three static text. Revision 3 keeps the same copy, pictures and parts but fixes the container structure the generator revealed: a grid or flex section may only hold the cells of that grid, so the Featured heading moves to its own section, the eight stay cards keep the 4-column grid, each destination pair and each footer column becomes a `Card` cell, the footer bottom line becomes its own section, and every text line inside a `Tile` uses `as: "p"` because a Tile does not stack inline spans. Revision 4 gives the Booking summary photo a token-based width so it reads as a thumbnail, drops the radio group legend that repeated the step title, and keeps the bordered Cards for destination pairs and footer columns because the kit has no borderless grouping surface (student answer 2026-12-07). Revision 5 changes only the Listing page: the photo gallery becomes the Figma mosaic (photo 1 big on the left spanning both rows, photo 5 above photo 4 in column 3, photo 2 above photo 3 in column 4, token row heights and an 8px gap), and the page container gets 80px side padding, a 1280px content width and auto side margins so nothing touches the screen edges (student request 2026-12-07). Revision 6 keeps the same mosaic but gives every gallery image an explicit width and height of 100% because a replaced img with auto size ignores the stretched spanned grid area and kept its intrinsic size, and widens the page container to a 1440px outer box so the content column is the Figma 1280px once the kit global border-box counts the 80px side padding (student request 2026-12-07). Revision 7 changes layout only, no copy, parts or pictures change: Listing gets the Figma two-column body (title, favourite, highlights, translation and description in the left column, the booking Card in a 368px right column starting level with the title), the favourite Card becomes the Figma horizontal row (label and line left, 4.98 and 487 Reviews as two right-hand stacks), the topbar keeps share and save together at the right edge, the translation line keeps "Show original" beside it with a real gap, and the description stacks its two lines; Booking gets the Figma centred 1000px body with the three step Cards in the left column and the summary Tile in a 384px right column, and the summary Tile gets the Figma header row (photo left, name and rating right) with the price and total values right-aligned against their labels; measured off my-website/figma/Listing.png and Booking.png (student request 2026-12-07). Revision 8 keeps exactly the revision 7 layout but writes it only with root, section and image keys because the page generator rejects layout keys for text or part items: the Listing topbar becomes a 1fr-auto-auto grid so 공유하기 and 저장 sit together at the right edge, the favourite Card and the summary Tile keep their own component stacking inside (page CSS may not reach into a part), and the summary photo floats left with a token margin so the STAY 2572 and rating lines read beside it as in Figma (student request 2026-12-07). Revision 9 drops the float and the margin-right from the summary photo because the page generator's layout whitelist accepts only the listed layout properties on root, section and image keys; the photo therefore stays a 104px token-sized thumbnail at the top of the summary Tile as in revision 6, and every other revision 8 layout rule is unchanged (student request 2026-12-08). Revision 10 changes no rendered markup: it refreshes the Tabs catalog hashes to the student-reviewed version (ds:review Tabs on 2026-12-09, scope includes variant tile, size md, horizontal) because the part changed after revision 9 was approved, and it records the 2026-12-09 decisions about the service-tab tile look. The live hero keeps the line variant: the tile label is white --color-on-primary while the page generator cannot give the hero any background (its CSS whitelist has no background, z-index or object-fit, which is also why the hero photo was left out in Q-02), so a tile hero would render white on white (Q-10). The reviewed tile variant stays available in Storybook and may reach the page only once a hero background mechanism exists. The four service pictures exported on 2026-12-09 are photos wrapped in SVG (one embedded raster each, zero vector paths), so they stay in my-assets/images unused: a part may only copy vector geometry from my-assets/icons and pictures reach pages solely as {id, image, alt} items (Q-09). Every page, section, part, copy and picture is otherwise identical to revision 9. Revision 11 changes only the Listing booking panel: the revision 10 Card with four Text lines and the clickable Tile Reserve is replaced by one reviewed `PriceCard` (Figma 2325:1696) carrying `href: "/booking"`, because the student's reviewed PriceCard revision 2 renders its Reserve bar as a link when href is set and the kit allows page-to-page movement only through href parts (Q-11). Its required strings are copied verbatim from the part's reviewed Storybook args — the saved 410px Listing picture cannot prove the dates, guests line, fee rows or total and the layer file collapses the card instance (Q-12) — so the panel now reads $500 struck / $440 night, 4.99 · 337 reviews, 2/6/2023, 2/11/2023, 1 guest, 500 x 5 nights $2,500, Long stay discount -$300, Cleaning fee $200, Service fee $0, You won’t be charged yet, Total before taxes $2,400 and Reserve. The Listing root grid's second track changes from 368px to auto so the part's own 373px width fits without overflow; every other page, section, part, copy, picture and layout rule is identical to revision 10. Revision 12 puts the Booking dark Next button back in (it was left out in Q-07): one reviewed `Button` with `variant: "dark"` and the source copy "Next" as the last child of the step-1 Card, `disabled` until the RadioButton group has a selection (new `selected` + `onSelectedChange` bindings on the group) and, on click, collapsing step 1 to a title-only Card while step 2's title-only Card becomes the open step (Q-15) — the collapse is two sections sharing grid row 3, one hidden at a time with the native `hidden` attribute, because the generator emits static sections and no document or screen gives step 2 any content. The button stacks at the Card's left because part items take no layout keys, so its Figma bottom-right alignment is a recorded compare difference, not a silent fix (Q-16). The link sent for this revision (node 2325:2122) turned out to be a 40×16 frame named "Container:margin", not the Booking screen, so `my-website/figma/Booking.png` (2325:1704) stays the evidence and compare source and the three stray ContainerMargin files the kit saved from it were deleted (Q-14). `Button` enters the plan catalog with the hashes of the student-reviewed part (ds:review 2026-12-09, reviewed scope includes variant dark); every other page, section, part, copy, picture and layout rule is identical to revision 11. Revision 13 supersedes the collapse half of revision 12, which `pnpm ds:page` proved unbuildable: the generator accepts state bindings only on form sections (onSubmit/onReset), page CSS is generated from layout keys only, and Card, RadioButton and Button each set `display` in their own CSS so the native `hidden` attribute cannot hide them — step 1 therefore cannot collapse. Per Q-17 the click now locks the confirmed choice instead: the RadioButton group takes a `disabled` binding and the Next button's `disabled` binding also covers the locked state, so after the click the group and the button are visibly disabled while the three step cards keep exactly the Figma screen's look; plan.md's "opens step 2" is replaced by this student decision. The step1-closed section, its layout entry and both section bindings are removed, and every remaining binding carries the `purpose` the generator requires. Every other page, section, part, copy, picture and layout rule is identical to revision 12. Revision 14 aligns the Booking summary and payment options with the Listing page's reviewed PriceCard data, because the student saw the two pages disagree in the browser (chat 2026-12-09): the summary thumbnail becomes the Listing page's primary photo (my-assets image `1`, the same file and alt as Listing's big mosaic photo) in place of the placeholder `gemini-generated-image-z4hyomz4hyomz4hy8`; the name line becomes Listing's exact string plus the parenthetical in one line (Q-20); the rating becomes "4.99 (337 reviews)"; Dates "2/6/2023 – 2/11/2023 (5 nights)"; Guests "1 guest"; the price block becomes "$500 x 5 nights" / "$2,500" plus three new rows Long stay discount -$300, Cleaning fee $200 and Service fee $0, and Total "$2,400" (Q-21); the three payment option labels and their two helper lines move to the same $ amounts with the sentence tails verbatim from listing-copy.md (Q-18); the cancellation lines stay exactly as the Figma screen shows them, so their January date visibly disagrees with the 2023 stay dates and that stays recorded (Q-19). No part, prop, binding, section, layout rule or other picture assignment changes anywhere else; the reviewed dark Next button and its gate/lock behavior are untouched. Revision 15 answers the student's 2026-12-10 clarification that the hero must show the four category tabs with their icons: the hero's line `Tabs` is replaced by a page-level row (`hero-cats`) of the five assigned glyph pictures from my-assets/images (service-icon, service-home-icon, 33icon, 44icon, 55icon) with five `Text` labels under them in the default text colour, laid out as a five-column grid with the images in the first row and the labels in the second (Q-24, Q-25). The glyphs are raster pictures, so no part icon slot can carry them (Q-09), and the live hero cannot hold a background (Q-02/Q-10), so the labels use the readable default text role instead of Figma's white-on-photo, a recorded deviation. The Inspiration `Tabs` stays, so the part remains in use on Home; no component, prop, token or other page changes. Revision 16 is revision 15 verbatim with one JSON syntax repair (a trailing comma left in the hero items array by the revision-15 edit, which made the page spec unparseable and blocked the page check); no section, item, copy, picture or layout value changes. Revision 17 drops the "All" glyph and label from the hero row so exactly the four category tabs the student named (Homes, Hotels, Experience, Services) render, and the grid becomes four columns (Q-26); every other revision-16 value is unchanged.
+AI interpretation: the four-segment search pill is drawn as one kit `Search` field plus three static label pairs, because the kit has no segmented pill; "Reserve" is a `Tile` with `variant: clickable` and `href: "/booking"` because page-to-page movement must use an `href` part, never a `Button`; the two payment helper sentences sit as `Text` lines directly under the radio group because `RadioButtonOption` has no helper slot; every `Tabs` item gets empty content because the screens show no tab panels and inventing panel copy is forbidden; destination pairs, footer entries and "Show more"/"Show original"/"More info"/"Full policy"/"Price breakdown" are `Text` because they lead to no page of this site (student answer Q-04) and the spec already calls the last three static text. Revision 3 keeps the same copy, pictures and parts but fixes the container structure the generator revealed: a grid or flex section may only hold the cells of that grid, so the Featured heading moves to its own section, the eight stay cards keep the 4-column grid, each destination pair and each footer column becomes a `Card` cell, the footer bottom line becomes its own section, and every text line inside a `Tile` uses `as: "p"` because a Tile does not stack inline spans. Revision 4 gives the Booking summary photo a token-based width so it reads as a thumbnail, drops the radio group legend that repeated the step title, and keeps the bordered Cards for destination pairs and footer columns because the kit has no borderless grouping surface (student answer 2026-12-07). Revision 5 changes only the Listing page: the photo gallery becomes the Figma mosaic (photo 1 big on the left spanning both rows, photo 5 above photo 4 in column 3, photo 2 above photo 3 in column 4, token row heights and an 8px gap), and the page container gets 80px side padding, a 1280px content width and auto side margins so nothing touches the screen edges (student request 2026-12-07). Revision 6 keeps the same mosaic but gives every gallery image an explicit width and height of 100% because a replaced img with auto size ignores the stretched spanned grid area and kept its intrinsic size, and widens the page container to a 1440px outer box so the content column is the Figma 1280px once the kit global border-box counts the 80px side padding (student request 2026-12-07). Revision 7 changes layout only, no copy, parts or pictures change: Listing gets the Figma two-column body (title, favourite, highlights, translation and description in the left column, the booking Card in a 368px right column starting level with the title), the favourite Card becomes the Figma horizontal row (label and line left, 4.98 and 487 Reviews as two right-hand stacks), the topbar keeps share and save together at the right edge, the translation line keeps "Show original" beside it with a real gap, and the description stacks its two lines; Booking gets the Figma centred 1000px body with the three step Cards in the left column and the summary Tile in a 384px right column, and the summary Tile gets the Figma header row (photo left, name and rating right) with the price and total values right-aligned against their labels; measured off my-website/figma/Listing.png and Booking.png (student request 2026-12-07). Revision 8 keeps exactly the revision 7 layout but writes it only with root, section and image keys because the page generator rejects layout keys for text or part items: the Listing topbar becomes a 1fr-auto-auto grid so 공유하기 and 저장 sit together at the right edge, the favourite Card and the summary Tile keep their own component stacking inside (page CSS may not reach into a part), and the summary photo floats left with a token margin so the STAY 2572 and rating lines read beside it as in Figma (student request 2026-12-07). Revision 9 drops the float and the margin-right from the summary photo because the page generator's layout whitelist accepts only the listed layout properties on root, section and image keys; the photo therefore stays a 104px token-sized thumbnail at the top of the summary Tile as in revision 6, and every other revision 8 layout rule is unchanged (student request 2026-12-08). Revision 10 changes no rendered markup: it refreshes the Tabs catalog hashes to the student-reviewed version (ds:review Tabs on 2026-12-09, scope includes variant tile, size md, horizontal) because the part changed after revision 9 was approved, and it records the 2026-12-09 decisions about the service-tab tile look. The live hero keeps the line variant: the tile label is white --color-on-primary while the page generator cannot give the hero any background (its CSS whitelist has no background, z-index or object-fit, which is also why the hero photo was left out in Q-02), so a tile hero would render white on white (Q-10). The reviewed tile variant stays available in Storybook and may reach the page only once a hero background mechanism exists. The four service pictures exported on 2026-12-09 are photos wrapped in SVG (one embedded raster each, zero vector paths), so they stay in my-assets/images unused: a part may only copy vector geometry from my-assets/icons and pictures reach pages solely as {id, image, alt} items (Q-09). Every page, section, part, copy and picture is otherwise identical to revision 9. Revision 11 changes only the Listing booking panel: the revision 10 Card with four Text lines and the clickable Tile Reserve is replaced by one reviewed `PriceCard` (Figma 2325:1696) carrying `href: "/booking"`, because the student's reviewed PriceCard revision 2 renders its Reserve bar as a link when href is set and the kit allows page-to-page movement only through href parts (Q-11). Its required strings are copied verbatim from the part's reviewed Storybook args — the saved 410px Listing picture cannot prove the dates, guests line, fee rows or total and the layer file collapses the card instance (Q-12) — so the panel now reads $500 struck / $440 night, 4.99 · 337 reviews, 2/6/2023, 2/11/2023, 1 guest, 500 x 5 nights $2,500, Long stay discount -$300, Cleaning fee $200, Service fee $0, You won’t be charged yet, Total before taxes $2,400 and Reserve. The Listing root grid's second track changes from 368px to auto so the part's own 373px width fits without overflow; every other page, section, part, copy, picture and layout rule is identical to revision 10. Revision 12 puts the Booking dark Next button back in (it was left out in Q-07): one reviewed `Button` with `variant: "dark"` and the source copy "Next" as the last child of the step-1 Card, `disabled` until the RadioButton group has a selection (new `selected` + `onSelectedChange` bindings on the group) and, on click, collapsing step 1 to a title-only Card while step 2's title-only Card becomes the open step (Q-15) — the collapse is two sections sharing grid row 3, one hidden at a time with the native `hidden` attribute, because the generator emits static sections and no document or screen gives step 2 any content. The button stacks at the Card's left because part items take no layout keys, so its Figma bottom-right alignment is a recorded compare difference, not a silent fix (Q-16). The link sent for this revision (node 2325:2122) turned out to be a 40×16 frame named "Container:margin", not the Booking screen, so `my-website/figma/Booking.png` (2325:1704) stays the evidence and compare source and the three stray ContainerMargin files the kit saved from it were deleted (Q-14). `Button` enters the plan catalog with the hashes of the student-reviewed part (ds:review 2026-12-09, reviewed scope includes variant dark); every other page, section, part, copy, picture and layout rule is identical to revision 11. Revision 13 supersedes the collapse half of revision 12, which `pnpm ds:page` proved unbuildable: the generator accepts state bindings only on form sections (onSubmit/onReset), page CSS is generated from layout keys only, and Card, RadioButton and Button each set `display` in their own CSS so the native `hidden` attribute cannot hide them — step 1 therefore cannot collapse. Per Q-17 the click now locks the confirmed choice instead: the RadioButton group takes a `disabled` binding and the Next button's `disabled` binding also covers the locked state, so after the click the group and the button are visibly disabled while the three step cards keep exactly the Figma screen's look; plan.md's "opens step 2" is replaced by this student decision. The step1-closed section, its layout entry and both section bindings are removed, and every remaining binding carries the `purpose` the generator requires. Every other page, section, part, copy, picture and layout rule is identical to revision 12. Revision 14 aligns the Booking summary and payment options with the Listing page's reviewed PriceCard data, because the student saw the two pages disagree in the browser (chat 2026-12-09): the summary thumbnail becomes the Listing page's primary photo (my-assets image `1`, the same file and alt as Listing's big mosaic photo) in place of the placeholder `gemini-generated-image-z4hyomz4hyomz4hy8`; the name line becomes Listing's exact string plus the parenthetical in one line (Q-20); the rating becomes "4.99 (337 reviews)"; Dates "2/6/2023 – 2/11/2023 (5 nights)"; Guests "1 guest"; the price block becomes "$500 x 5 nights" / "$2,500" plus three new rows Long stay discount -$300, Cleaning fee $200 and Service fee $0, and Total "$2,400" (Q-21); the three payment option labels and their two helper lines move to the same $ amounts with the sentence tails verbatim from listing-copy.md (Q-18); the cancellation lines stay exactly as the Figma screen shows them, so their January date visibly disagrees with the 2023 stay dates and that stays recorded (Q-19). No part, prop, binding, section, layout rule or other picture assignment changes anywhere else; the reviewed dark Next button and its gate/lock behavior are untouched. Revision 15 answers the student's 2026-12-10 clarification that the hero must show the four category tabs with their icons: the hero's line `Tabs` is replaced by a page-level row (`hero-cats`) of the five assigned glyph pictures from my-assets/images (service-icon, service-home-icon, 33icon, 44icon, 55icon) with five `Text` labels under them in the default text colour, laid out as a five-column grid with the images in the first row and the labels in the second (Q-24, Q-25). The glyphs are raster pictures, so no part icon slot can carry them (Q-09), and the live hero cannot hold a background (Q-02/Q-10), so the labels use the readable default text role instead of Figma's white-on-photo, a recorded deviation. The Inspiration `Tabs` stays, so the part remains in use on Home; no component, prop, token or other page changes. Revision 16 is revision 15 verbatim with one JSON syntax repair (a trailing comma left in the hero items array by the revision-15 edit, which made the page spec unparseable and blocked the page check); no section, item, copy, picture or layout value changes. Revision 17 drops the "All" glyph and label from the hero row so exactly the four category tabs the student named (Homes, Hotels, Experience, Services) render, and the grid becomes four columns (Q-26); every other revision-16 value is unchanged. Revision 18 restores, on the student's 2026-12-10 instruction, two blocks the references contain and earlier revisions left out: Listing gains `sleep-head` + `sleep` (the two bedroom photos from my-assets images 11 and 12 at token size 320x212, each with its own "Bedroom 1"/"Bedroom 2" line and a separate "1 queen bed" line, in a two-column grid, per Listing.layers.xml 2325:1682-1693), and both Listing and Booking gain the Inspiration block (title, line Tabs with the eight categories, the eighteen destination pairs and "Show more") copied verbatim from the Home block the three references share. Every other section, copy string, picture, part and layout rule is unchanged, and the recorded differences (Q-01, Q-07, Q-16, Q-19, the reservation strip, the rare-find banner) stay exactly as they were (Q-27). Revision 19 corrects the lower-section layout on all three pages to match the references without touching content: the Inspiration destination pairs lose their Card wrappers and flow as plain Text pairs in a six-column, column-major grid (three pairs per column, exactly as the references show), with "Show more" moved to its own right-aligned section; and each footer's three Card columns become three plain sections placed in the page grid — columns 1-3 on Home and Listing through a three-column root grid in which every other section spans 1 / -1, columns 2-4 on Booking's existing five-column body grid. Layout keys only: no copy string, picture, part, prop or binding changes; the revision-18 bedroom and Inspiration blocks stay as approved (Q-28). Revision 19 states the bedroom block explicitly, as the student required on 2026-12-10: `sleep` places image `11` in grid column 1 and image `12` in grid column 2 — the two original bedroom photographs in their intended left/right positions from Listing.layers.xml 2325:1682 and 2325:1689 — and renders the room information as four separate Text items ("Bedroom 1", "Bedroom 2", "1 queen bed", "1 queen bed"), each pinned to its photo's column, never as one continuous text block.
 
-Student decisions: Q-01..Q-07 in the table below, all chosen in chat on 2026-12-07; Q-08..Q-10 chosen in chat on 2026-12-09; Q-11..Q-13 chosen in chat on 2026-12-09 (revision 11 chat); Q-14..Q-16 chosen in chat on 2026-12-09 (revision 12 chat); Q-17 chosen in chat on 2026-12-09 (revision 13 chat); Q-18..Q-21 chosen in chat on 2026-12-09 (revision 14 chat); Q-24..Q-26 chosen in chat on 2026-12-10 (revision 15-17 chat).
+Student decisions: Q-01..Q-07 in the table below, all chosen in chat on 2026-12-07; Q-08..Q-10 chosen in chat on 2026-12-09; Q-11..Q-13 chosen in chat on 2026-12-09 (revision 11 chat); Q-14..Q-16 chosen in chat on 2026-12-09 (revision 12 chat); Q-17 chosen in chat on 2026-12-09 (revision 13 chat); Q-18..Q-21 chosen in chat on 2026-12-09 (revision 14 chat); Q-24..Q-28 chosen in chat on 2026-12-10 (revision 15-19 chat).
 
 Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the Inspiration block and pink banner on Listing/Booking, the nav globe/menu/avatar and every social icon, the Listing photo-grid "Show all photos" control, the two "Change" buttons (Q-07; the dark Next button they sat beside is back in from revision 12), all icon-only controls (Q-01), the hero background photo (no picture file was assigned to it in Q-02), and every string the saved picture cannot prove (Q-03, Q-05, Q-06). Revision 10 adds: the hero tab icons — the four exports of 2026-12-09 are photos wrapped in SVG with no vector paths, so they stay in my-assets/images unused until vector exports arrive (Q-09) — and the tile look on the live hero, whose white label needs a hero background the page generator cannot set, so the hero keeps line Tabs until such a mechanism exists (Q-10). Revision 11 adds the rare-find gem: its re-export `rare-find.svg` arrived in my-docs/inbox, which the AI may not move, and page pictures come only from my-assets/images, so the gem stays out until the student drops it into my-assets and the kit sorts it (Q-13).
 
@@ -1066,587 +1066,424 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "id": "inspiration-list",
           "items": [
             {
-              "id": "dest-1",
-              "component": "Card",
+              "id": "dest-1-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Washington"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-1-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Washington"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-1-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Apartment rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-2",
-              "component": "Card",
-              "props": {},
+              "id": "dest-1-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-2-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "West Palm Beach"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-2-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Cottage rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-3",
-              "component": "Card",
+              "id": "dest-7-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Amsterdam"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-3-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Savannah"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-3-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Villa rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-4",
-              "component": "Card",
-              "props": {},
+              "id": "dest-7-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cabin rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-4-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Manhattan"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-4-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Vacation rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-5",
-              "component": "Card",
+              "id": "dest-13-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Sacramento"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-5-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Kansas City"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-5-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Apartment rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-6",
-              "component": "Card",
-              "props": {},
+              "id": "dest-13-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-6-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Destin"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-6-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "House rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-7",
-              "component": "Card",
+              "id": "dest-2-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "West Palm Beach"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-7-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Amsterdam"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-7-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Cabin rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-8",
-              "component": "Card",
-              "props": {},
+              "id": "dest-2-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cottage rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-8-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "St. Petersburg"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-8-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Vacation rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-9",
-              "component": "Card",
+              "id": "dest-8-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "St. Petersburg"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-9-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Las Vegas"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-9-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "House rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-10",
-              "component": "Card",
-              "props": {},
+              "id": "dest-8-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Vacation rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-10-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Cartagena"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-10-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Villa rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-11",
-              "component": "Card",
+              "id": "dest-14-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Jersey City"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-11-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Milan"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-11-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Condo rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-12",
-              "component": "Card",
-              "props": {},
+              "id": "dest-14-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-12-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Pocono Mountains"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-12-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Monthly Rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-13",
-              "component": "Card",
+              "id": "dest-3-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Savannah"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-13-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Sacramento"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-13-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Apartment rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-14",
-              "component": "Card",
-              "props": {},
+              "id": "dest-3-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Villa rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-14-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Jersey City"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-14-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "House rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-15",
-              "component": "Card",
+              "id": "dest-9-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Las Vegas"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-15-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Broken Bow"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-15-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "Cottage rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-16",
-              "component": "Card",
-              "props": {},
+              "id": "dest-9-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-16-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Osaka"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-16-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "House rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "dest-17",
-              "component": "Card",
+              "id": "dest-15-city",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Broken Bow"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "dest-17-city",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Sarasota"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "dest-17-kind",
-                  "component": "Text",
-                  "props": {
-                    "tone": "secondary"
-                  },
-                  "children": [
-                    "House rentals"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
+            {
+              "id": "dest-15-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cottage rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-4-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Manhattan"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-4-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Vacation rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-10-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Cartagena"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-10-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Villa rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-16-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Osaka"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-16-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-5-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Kansas City"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-5-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-11-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Milan"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-11-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Condo rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-17-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Sarasota"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-17-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-6-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Destin"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-6-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-12-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Pocono Mountains"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-12-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Monthly Rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration-more",
+          "items": [
             {
               "id": "dest-show-more",
               "component": "Text",
-              "props": {},
+              "props": {
+                "tone": "secondary"
+              },
               "children": [
                 "Show more"
               ],
@@ -1660,369 +1497,495 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "id": "footer",
           "items": [
             {
-              "id": "footer-support-card",
-              "component": "Card",
-              "props": {},
+              "id": "footer-support-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Support"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "footer-support-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Support"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Help Center"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Get help with a safety issue"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "AirCover"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Travel insurance"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Anti-discrimination"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Disability support"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-7",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Cancellation options"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-8",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Report neighborhood concern"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "footer-hosting-card",
-              "component": "Card",
+              "id": "footer-support-1",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Help Center"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "footer-hosting-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Hosting"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your home"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your hotel"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your experience"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your service"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "AirCover for Hosts"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Earnings Protection"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-7",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Hosting resources"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-8",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Community Center"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-9",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Hosting responsibly"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-10",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb-friendly apartments"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-11",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Join a free hosting class"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-12",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Find a co-host"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-13",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Refer a host"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "footer-airbnb-card",
-              "component": "Card",
+              "id": "footer-support-2",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Get help with a safety issue"
+              ],
               "states": [
                 "default"
-              ],
+              ]
+            },
+            {
+              "id": "footer-support-3",
+              "component": "Text",
+              "props": {},
               "children": [
-                {
-                  "id": "footer-airbnb-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Airbnb"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "2026 Summer Release"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Newsroom"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Careers"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Investors"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Gift cards"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb.org emergency stays"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
+                "AirCover"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Travel insurance"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Anti-discrimination"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Disability support"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-7",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Cancellation options"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-8",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Report neighborhood concern"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-9",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-10",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-11",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-12",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-13",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Hosting"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-1",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your home"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-2",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your hotel"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-3",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your experience"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your service"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "AirCover for Hosts"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Earnings Protection"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-7",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Hosting resources"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-8",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Community Center"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-9",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Hosting responsibly"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-10",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb-friendly apartments"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-11",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Join a free hosting class"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-12",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Find a co-host"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-13",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Refer a host"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Airbnb"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-1",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "2026 Summer Release"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-2",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Newsroom"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-3",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Careers"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Investors"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Gift cards"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb.org emergency stays"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-7",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-8",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-9",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-10",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-11",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-12",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-13",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
               ]
             }
           ]
@@ -2094,7 +2057,8 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "grid-template-columns": "repeat(4, minmax(0, 1fr))",
           "column-gap": "calc(var(--spacing) * 4)",
           "row-gap": "calc(var(--spacing) * 3)",
-          "justify-items": "center"
+          "justify-items": "center",
+          "grid-column": "1 / -1"
         },
         "hero-cat-homes": {
           "width": "calc(var(--spacing) * 12)",
@@ -2130,23 +2094,37 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
         "inspiration-head": {
           "display": "flex",
           "flex-direction": "column",
-          "gap": "calc(var(--spacing) * 4)"
+          "gap": "calc(var(--spacing) * 4)",
+          "grid-column": "1 / -1"
         },
         "inspiration-list": {
           "display": "grid",
           "grid-template-columns": "repeat(6, minmax(0, 1fr))",
-          "gap": "calc(var(--spacing) * 6)"
+          "grid-template-rows": "repeat(6, auto)",
+          "grid-auto-flow": "column",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 2)",
+          "grid-column": "1 / -1"
         },
         "footer": {
           "display": "grid",
           "grid-template-columns": "repeat(3, minmax(0, 1fr))",
-          "gap": "calc(var(--spacing) * 6)"
+          "grid-template-rows": "repeat(14, auto)",
+          "grid-auto-flow": "column",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 2)",
+          "grid-column": "1 / -1"
         },
         "footer-bar": {
           "display": "flex",
           "align-items": "center",
           "justify-content": "space-between",
           "gap": "calc(var(--spacing) * 4)"
+        },
+        "inspiration-more": {
+          "display": "flex",
+          "justify-content": "flex-end",
+          "grid-column": "1 / -1"
         }
       },
       "media": []
@@ -2556,372 +2534,1082 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           ]
         },
         {
+          "id": "sleep-head",
+          "items": [
+            {
+              "id": "sleep-title",
+              "component": "Text",
+              "props": {
+                "as": "h2",
+                "variant": "title"
+              },
+              "children": [
+                "Where you'll sleep"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sleep",
+          "items": [
+            {
+              "id": "sleep-bed-1",
+              "image": "11",
+              "alt": "Bedroom 1 of the Gangneung-si home"
+            },
+            {
+              "id": "sleep-bed-2",
+              "image": "12",
+              "alt": "Bedroom 2 of the Gangneung-si home"
+            },
+            {
+              "id": "sleep-bed-1-name",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Bedroom 1"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "sleep-bed-2-name",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Bedroom 2"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "sleep-bed-1-info",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "1 queen bed"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "sleep-bed-2-info",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "1 queen bed"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration-head",
+          "items": [
+            {
+              "id": "inspiration-title",
+              "component": "Text",
+              "props": {
+                "as": "h2",
+                "variant": "title"
+              },
+              "children": [
+                "Inspiration for future getaways"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "inspiration-tabs",
+              "component": "Tabs",
+              "props": {
+                "label": "Inspiration categories",
+                "items": [
+                  {
+                    "id": "popular",
+                    "label": "Popular",
+                    "content": ""
+                  },
+                  {
+                    "id": "arts-culture",
+                    "label": "Arts & culture",
+                    "content": ""
+                  },
+                  {
+                    "id": "beach",
+                    "label": "Beach",
+                    "content": ""
+                  },
+                  {
+                    "id": "mountains",
+                    "label": "Mountains",
+                    "content": ""
+                  },
+                  {
+                    "id": "outdoors",
+                    "label": "Outdoors",
+                    "content": ""
+                  },
+                  {
+                    "id": "things-to-do",
+                    "label": "Things to do",
+                    "content": ""
+                  },
+                  {
+                    "id": "travel-tips",
+                    "label": "Travel tips & inspiration",
+                    "content": ""
+                  },
+                  {
+                    "id": "airbnb-friendly",
+                    "label": "Airbnb-friendly apartments",
+                    "content": ""
+                  }
+                ]
+              },
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration-list",
+          "items": [
+            {
+              "id": "dest-1-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Washington"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-1-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-7-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Amsterdam"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-7-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cabin rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-13-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Sacramento"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-13-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-2-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "West Palm Beach"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-2-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cottage rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-8-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "St. Petersburg"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-8-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Vacation rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-14-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Jersey City"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-14-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-3-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Savannah"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-3-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Villa rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-9-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Las Vegas"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-9-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-15-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Broken Bow"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-15-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cottage rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-4-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Manhattan"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-4-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Vacation rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-10-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Cartagena"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-10-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Villa rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-16-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Osaka"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-16-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-5-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Kansas City"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-5-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-11-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Milan"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-11-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Condo rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-17-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Sarasota"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-17-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-6-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Destin"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-6-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-12-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Pocono Mountains"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-12-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Monthly Rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration-more",
+          "items": [
+            {
+              "id": "dest-show-more",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Show more"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
           "id": "footer",
           "items": [
             {
-              "id": "footer-support-card",
-              "component": "Card",
-              "props": {},
+              "id": "footer-support-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Support"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "footer-support-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Support"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Help Center"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Get help with a safety issue"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "AirCover"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Travel insurance"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Anti-discrimination"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Disability support"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-7",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Cancellation options"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-8",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Report neighborhood concern"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "footer-hosting-card",
-              "component": "Card",
+              "id": "footer-support-1",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Help Center"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "footer-hosting-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Hosting"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your home"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your hotel"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your experience"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your service"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "AirCover for Hosts"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Earnings Protection"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-7",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Hosting resources"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-8",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Community Center"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-9",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Hosting responsibly"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-10",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb-friendly apartments"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-11",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Join a free hosting class"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-12",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Find a co-host"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-13",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Refer a host"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "footer-airbnb-card",
-              "component": "Card",
+              "id": "footer-support-2",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Get help with a safety issue"
+              ],
               "states": [
                 "default"
-              ],
+              ]
+            },
+            {
+              "id": "footer-support-3",
+              "component": "Text",
+              "props": {},
               "children": [
-                {
-                  "id": "footer-airbnb-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Airbnb"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "2026 Summer Release"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Newsroom"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Careers"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Investors"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Gift cards"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb.org emergency stays"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
+                "AirCover"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Travel insurance"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Anti-discrimination"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Disability support"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-7",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Cancellation options"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-8",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Report neighborhood concern"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-9",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-10",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-11",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-12",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-13",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Hosting"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-1",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your home"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-2",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your hotel"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-3",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your experience"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your service"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "AirCover for Hosts"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Earnings Protection"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-7",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Hosting resources"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-8",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Community Center"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-9",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Hosting responsibly"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-10",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb-friendly apartments"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-11",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Join a free hosting class"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-12",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Find a co-host"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-13",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Refer a host"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Airbnb"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-1",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "2026 Summer Release"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-2",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Newsroom"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-3",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Careers"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Investors"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Gift cards"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb.org emergency stays"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-7",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-8",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-9",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-10",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-11",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-12",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-13",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
               ]
             }
           ]
@@ -3062,10 +3750,13 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "align-self": "start"
         },
         "footer": {
-          "grid-column": "1 / -1",
           "display": "grid",
           "grid-template-columns": "repeat(3, minmax(0, 1fr))",
-          "gap": "calc(var(--spacing) * 6)"
+          "grid-template-rows": "repeat(14, auto)",
+          "grid-auto-flow": "column",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 2)",
+          "grid-column": "1 / -1"
         },
         "footer-bar": {
           "grid-column": "1 / -1",
@@ -3073,6 +3764,49 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "align-items": "center",
           "justify-content": "space-between",
           "gap": "calc(var(--spacing) * 4)"
+        },
+        "sleep-head": {
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "calc(var(--spacing) * 4)",
+          "grid-column": "1 / -1"
+        },
+        "sleep": {
+          "display": "grid",
+          "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 4)",
+          "grid-column": "1 / -1"
+        },
+        "sleep-bed-1": {
+          "width": "calc(var(--spacing) * 80)",
+          "height": "calc(var(--spacing) * 53)",
+          "grid-column": "1"
+        },
+        "sleep-bed-2": {
+          "width": "calc(var(--spacing) * 80)",
+          "height": "calc(var(--spacing) * 53)",
+          "grid-column": "2"
+        },
+        "inspiration-head": {
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "calc(var(--spacing) * 4)",
+          "grid-column": "1 / -1"
+        },
+        "inspiration-list": {
+          "display": "grid",
+          "grid-template-columns": "repeat(6, minmax(0, 1fr))",
+          "grid-template-rows": "repeat(6, auto)",
+          "grid-auto-flow": "column",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 2)",
+          "grid-column": "1 / -1"
+        },
+        "inspiration-more": {
+          "display": "flex",
+          "justify-content": "flex-end",
+          "grid-column": "1 / -1"
         }
       },
       "media": []
@@ -3639,372 +4373,1000 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           ]
         },
         {
+          "id": "inspiration-head",
+          "items": [
+            {
+              "id": "inspiration-title",
+              "component": "Text",
+              "props": {
+                "as": "h2",
+                "variant": "title"
+              },
+              "children": [
+                "Inspiration for future getaways"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "inspiration-tabs",
+              "component": "Tabs",
+              "props": {
+                "label": "Inspiration categories",
+                "items": [
+                  {
+                    "id": "popular",
+                    "label": "Popular",
+                    "content": ""
+                  },
+                  {
+                    "id": "arts-culture",
+                    "label": "Arts & culture",
+                    "content": ""
+                  },
+                  {
+                    "id": "beach",
+                    "label": "Beach",
+                    "content": ""
+                  },
+                  {
+                    "id": "mountains",
+                    "label": "Mountains",
+                    "content": ""
+                  },
+                  {
+                    "id": "outdoors",
+                    "label": "Outdoors",
+                    "content": ""
+                  },
+                  {
+                    "id": "things-to-do",
+                    "label": "Things to do",
+                    "content": ""
+                  },
+                  {
+                    "id": "travel-tips",
+                    "label": "Travel tips & inspiration",
+                    "content": ""
+                  },
+                  {
+                    "id": "airbnb-friendly",
+                    "label": "Airbnb-friendly apartments",
+                    "content": ""
+                  }
+                ]
+              },
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration-list",
+          "items": [
+            {
+              "id": "dest-1-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Washington"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-1-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-7-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Amsterdam"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-7-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cabin rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-13-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Sacramento"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-13-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-2-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "West Palm Beach"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-2-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cottage rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-8-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "St. Petersburg"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-8-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Vacation rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-14-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Jersey City"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-14-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-3-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Savannah"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-3-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Villa rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-9-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Las Vegas"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-9-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-15-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Broken Bow"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-15-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Cottage rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-4-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Manhattan"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-4-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Vacation rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-10-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Cartagena"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-10-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Villa rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-16-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Osaka"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-16-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-5-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Kansas City"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-5-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Apartment rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-11-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Milan"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-11-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Condo rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-17-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Sarasota"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-17-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-6-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Destin"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-6-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "House rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-12-city",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Pocono Mountains"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "dest-12-kind",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Monthly Rentals"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration-more",
+          "items": [
+            {
+              "id": "dest-show-more",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                "Show more"
+              ],
+              "states": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
           "id": "footer",
           "items": [
             {
-              "id": "footer-support-card",
-              "component": "Card",
-              "props": {},
+              "id": "footer-support-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Support"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "footer-support-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Support"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Help Center"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Get help with a safety issue"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "AirCover"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Travel insurance"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Anti-discrimination"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Disability support"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-7",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Cancellation options"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-support-8",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Report neighborhood concern"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "footer-hosting-card",
-              "component": "Card",
+              "id": "footer-support-1",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Help Center"
+              ],
               "states": [
                 "default"
-              ],
-              "children": [
-                {
-                  "id": "footer-hosting-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Hosting"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your home"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your hotel"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your experience"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb your service"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "AirCover for Hosts"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Earnings Protection"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-7",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Hosting resources"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-8",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Community Center"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-9",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Hosting responsibly"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-10",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb-friendly apartments"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-11",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Join a free hosting class"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-12",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Find a co-host"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-hosting-13",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Refer a host"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
               ]
             },
             {
-              "id": "footer-airbnb-card",
-              "component": "Card",
+              "id": "footer-support-2",
+              "component": "Text",
               "props": {},
+              "children": [
+                "Get help with a safety issue"
+              ],
               "states": [
                 "default"
-              ],
+              ]
+            },
+            {
+              "id": "footer-support-3",
+              "component": "Text",
+              "props": {},
               "children": [
-                {
-                  "id": "footer-airbnb-h",
-                  "component": "Text",
-                  "props": {
-                    "as": "h2"
-                  },
-                  "children": [
-                    "Airbnb"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-1",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "2026 Summer Release"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-2",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Newsroom"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-3",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Careers"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-4",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Investors"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-5",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Gift cards"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                },
-                {
-                  "id": "footer-airbnb-6",
-                  "component": "Text",
-                  "props": {},
-                  "children": [
-                    "Airbnb.org emergency stays"
-                  ],
-                  "states": [
-                    "default"
-                  ]
-                }
+                "AirCover"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Travel insurance"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Anti-discrimination"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Disability support"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-7",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Cancellation options"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-8",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Report neighborhood concern"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-9",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-10",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-11",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-12",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-support-pad-13",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Hosting"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-1",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your home"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-2",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your hotel"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-3",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your experience"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb your service"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "AirCover for Hosts"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Earnings Protection"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-7",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Hosting resources"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-8",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Community Center"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-9",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Hosting responsibly"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-10",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb-friendly apartments"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-11",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Join a free hosting class"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-12",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Find a co-host"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-hosting-13",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Refer a host"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-h",
+              "component": "Text",
+              "props": {
+                "as": "h2"
+              },
+              "children": [
+                "Airbnb"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-1",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "2026 Summer Release"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-2",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Newsroom"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-3",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Careers"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-4",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Investors"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-5",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Gift cards"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-6",
+              "component": "Text",
+              "props": {},
+              "children": [
+                "Airbnb.org emergency stays"
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-7",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-8",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-9",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-10",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-11",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-12",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
+              ]
+            },
+            {
+              "id": "footer-airbnb-pad-13",
+              "component": "Text",
+              "props": {
+                "tone": "secondary"
+              },
+              "children": [
+                ""
+              ],
+              "states": [
+                "default"
               ]
             }
           ]
@@ -4098,10 +5460,13 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "height": "calc(var(--spacing) * 26)"
         },
         "footer": {
-          "grid-column": "1 / -1",
           "display": "grid",
           "grid-template-columns": "repeat(3, minmax(0, 1fr))",
-          "gap": "calc(var(--spacing) * 6)"
+          "grid-template-rows": "repeat(14, auto)",
+          "grid-auto-flow": "column",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 2)",
+          "grid-column": "1 / -1"
         },
         "footer-bar": {
           "grid-column": "1 / -1",
@@ -4109,6 +5474,26 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
           "align-items": "center",
           "justify-content": "space-between",
           "gap": "calc(var(--spacing) * 4)"
+        },
+        "inspiration-head": {
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "calc(var(--spacing) * 4)",
+          "grid-column": "1 / -1"
+        },
+        "inspiration-list": {
+          "display": "grid",
+          "grid-template-columns": "repeat(6, minmax(0, 1fr))",
+          "grid-template-rows": "repeat(6, auto)",
+          "grid-auto-flow": "column",
+          "column-gap": "calc(var(--spacing) * 6)",
+          "row-gap": "calc(var(--spacing) * 2)",
+          "grid-column": "1 / -1"
+        },
+        "inspiration-more": {
+          "display": "flex",
+          "justify-content": "flex-end",
+          "grid-column": "1 / -1"
         }
       },
       "media": []
@@ -4150,3 +5535,5 @@ Left out on purpose: Home reservation strip, Listing "Where you'll sleep", the I
 | Q-24 | The hero must show the four category tabs with their icons, but the glyphs are raster pictures (no part icon slot can carry them, Q-09) and the live hero cannot hold a background (Q-02/Q-10): page-level row of the five assigned glyph pictures plus five Text labels replacing the hero line Tabs / Tabs gains a picture-icon prop (component revision plus a new review) / keep the approved line Tabs / show the instructor. Impact: how the hero categories render on the live Home page | Page-level icon row (chosen in chat 2026-12-10) | answered |
 | Q-25 | The label colour of the new hero icon row on the white hero: default text role, readable, recorded as a deviation from Figma's white-on-photo / keep Figma white, invisible until a hero background mechanism exists. Impact: whether the four labels are readable on the live page | Default text colour (chosen in chat 2026-12-10) | answered |
 | Q-26 | How many tiles the hero row shows: the five Figma shows including All / only the four the student named (Homes, Hotels, Experience, Services). Impact: the hero row columns | Four tiles, drop All (chosen in chat 2026-12-10) | answered |
+| Q-27 | The references contain Listing's "Where you'll sleep" block and the Inspiration block on Listing and Booking, which earlier revisions left out on purpose: restore them now (bedroom photos 11/12 with separate name and bed-info lines, and the Inspiration block copied verbatim from Home) / keep them left out. Impact: the lower sections of Listing and Booking | Restore them (chosen in chat 2026-12-10) | answered |
+| Q-28 | The references show the Inspiration destination pairs and the three footer columns as plain text columns, while the pages wrap each in a bordered Card (revision 3-4 decision, made because the kit had no borderless grouping surface): drop the Card wrappers and lay the pairs out as a six-column column-major grid and the footer as three plain sections in the page grid / keep the bordered Cards. Impact: the lower-section look of all three pages | Drop the Card wrappers, plain columns (chosen in chat 2026-12-10) | answered |
