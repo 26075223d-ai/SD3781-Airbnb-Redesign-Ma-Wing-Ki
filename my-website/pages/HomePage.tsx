@@ -1,4 +1,4 @@
-// ds-page-plan: docs/plans/pages/AirbnbRedesign.md 91faa599b78c1bd5e640261e14160edee03806bd0bcbb21c6b57440d18a851c7
+// ds-page-plan: docs/plans/pages/AirbnbRedesign.md ad901f9d77337de368930864456ec4e6d548ab357c7ba1a4eb72dfb224483ab6
 import { Search } from "@/components/Search";
 import { Tabs } from "@/components/Tabs";
 import { Tag } from "@/components/Tag";
